@@ -1,0 +1,156 @@
+/* Device setup panel: shows whether real devices are wired up. */
+.hsetup-launch{position:fixed;right:16px;bottom:16px;z-index:60;font:inherit;
+  padding:9px 14px;border-radius:999px;border:1px solid rgba(0,0,0,.18);
+  background:#111827;color:#fff;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.hsetup-launch:hover{background:#1f2937}
+.hsetup-overlay{position:fixed;inset:0;z-index:70;background:rgba(15,23,42,.55);
+  display:none;align-items:flex-start;justify-content:center;padding:24px;overflow:auto}
+.hsetup-overlay[data-open="1"]{display:flex}
+.hsetup-panel{background:#fff;color:#111827;max-width:860px;width:100%;
+  border-radius:12px;padding:20px 22px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.hsetup-panel h2{margin:0 0 2px;font-size:1.15rem}
+.hsetup-panel h3{margin:18px 0 6px;font-size:.82rem;text-transform:uppercase;
+  letter-spacing:.06em;color:#6b7280}
+.hsetup-sub{margin:0 0 14px;color:#6b7280;font-size:.85rem}
+.hsetup-close{float:right;border:0;background:transparent;font-size:1.3rem;
+  line-height:1;cursor:pointer;color:#6b7280}
+.hsetup-next{border-left:3px solid #2563eb;background:#eff6ff;padding:10px 12px;
+  border-radius:0 6px 6px 0;font-size:.9rem;margin:0 0 6px}
+.hsetup-err{border-left:3px solid #dc2626;background:#fef2f2;padding:10px 12px;
+  border-radius:0 6px 6px 0;font-size:.9rem;margin:8px 0}
+.hsetup-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:8px;margin:12px 0 0}
+.hsetup-fact{border:1px solid #e5e7eb;border-radius:8px;padding:8px 10px}
+.hsetup-fact b{display:block;font-size:.72rem;text-transform:uppercase;
+  letter-spacing:.05em;color:#6b7280;font-weight:600}
+.hsetup-fact span{font-size:.95rem;word-break:break-all}
+.hsetup-dev{border:1px solid #e5e7eb;border-radius:8px;padding:10px 12px;margin:8px 0}
+.hsetup-dev[data-ready="0"]{border-color:#fca5a5;background:#fff7f7}
+.hsetup-dev-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hsetup-dev-head strong{font-size:.98rem}
+.hsetup-pill{font-size:.7rem;padding:2px 8px;border-radius:999px;
+  border:1px solid #d1d5db;color:#374151;background:#f9fafb}
+.hsetup-pill[data-ok="1"]{border-color:#86efac;background:#f0fdf4;color:#166534}
+.hsetup-pill[data-ok="0"]{border-color:#fca5a5;background:#fef2f2;color:#991b1b}
+.hsetup-dev ul{margin:6px 0 0 18px;padding:0;font-size:.85rem;color:#991b1b}
+.hsetup-probe{margin-left:auto;display:flex;gap:6px}
+.hsetup-btn{font:inherit;font-size:.8rem;padding:4px 10px;border-radius:6px;
+  border:1px solid #d1d5db;background:#f9fafb;cursor:pointer}
+.hsetup-btn:hover{background:#f3f4f6}
+.hsetup-btn[disabled]{opacity:.55;cursor:default}
+.hsetup-result{font-size:.82rem;margin:6px 0 0;color:#374151;word-break:break-word}
+.hsetup-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:.78rem;background:#f3f4f6;padding:1px 5px;border-radius:4px}
+.hsetup-envrow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.hsetup-steps{margin:6px 0 0 18px;padding:0;font-size:.86rem;line-height:1.55}
+@media (max-width:640px){.hsetup-panel{padding:16px}.hsetup-launch{right:10px;bottom:10px}}
+.hsetup-addwrap{margin:8px 0 0}
+.hsetup-form{border:1px solid #e5e7eb;border-radius:8px;padding:12px}
+.hsetup-field{margin:0 0 10px;display:flex;flex-direction:column;gap:3px}
+.hsetup-field label{font-size:.72rem;text-transform:uppercase;
+  letter-spacing:.05em;color:#6b7280;font-weight:600}
+.hsetup-input{font:inherit;font-size:.9rem;padding:6px 8px;border-radius:6px;
+  border:1px solid #d1d5db;background:#fff;width:100%;box-sizing:border-box}
+.hsetup-input:focus{outline:2px solid #93c5fd;outline-offset:0;border-color:#2563eb}
+.hsetup-hint{font-size:.76rem;color:#6b7280}
+.hsetup-subhead{font-size:.78rem;font-weight:600;color:#374151;margin:10px 0 6px}
+.hsetup-refs{border-top:1px dashed #e5e7eb;margin:10px 0 0;padding:4px 0 0}
+.hsetup-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  margin:12px 0 0}
+.hsetup-btn[data-primary="1"]{background:#2563eb;border-color:#2563eb;color:#fff}
+.hsetup-btn[data-primary="1"]:hover{background:#1d4ed8}
+.hsetup-formout{margin:10px 0 0}
+.hsetup-formmsg{border-left:3px solid #9ca3af;background:#f9fafb;padding:9px 11px;
+  border-radius:0 6px 6px 0;font-size:.86rem;margin:8px 0}
+.hsetup-formmsg[data-kind="ok"]{border-color:#16a34a;background:#f0fdf4}
+.hsetup-formmsg[data-kind="warn"]{border-color:#d97706;background:#fffbeb}
+.hsetup-formmsg[data-kind="error"]{border-color:#dc2626;background:#fef2f2}
+.hsetup-errlist{margin:5px 0 0 18px;padding:0;font-size:.84rem;line-height:1.5}
+.hsetup-yamlhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  margin:10px 0 4px}
+.hsetup-path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:.76rem;background:#f3f4f6;padding:2px 6px;border-radius:4px;
+  word-break:break-all}
+.hsetup-yamlhead .hsetup-btn{margin-left:auto}
+.hsetup-yaml{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:.8rem;line-height:1.5;width:100%;box-sizing:border-box;
+  border:1px solid #d1d5db;border-radius:6px;padding:9px 10px;background:#f8fafc;
+  color:#111827;resize:vertical}
+.hsetup-empty{border-left:3px solid #d97706;background:#fffbeb;padding:10px 12px;
+  border-radius:0 6px 6px 0;font-size:.9rem;margin:8px 0}
+.hsetup-dev[data-state="down"]{border-color:#fca5a5}
+.hsetup-result[data-state="up"]{color:#166534}
+.hsetup-result[data-state="warn"]{color:#92400e}
+.hsetup-result[data-state="down"]{color:#991b1b}
+.hsetup-steps li[data-state="down"]{color:#991b1b}
+
+/* Blocked-action notice (HarborAPI.renderBlocked). Loaded on all three pages.
+   data-blocked="setup_required|read_only|needs_connection". */
+.hblock{border-left:3px solid #d97706;background:#fffbeb;color:#1f2328;
+  padding:9px 11px;border-radius:0 6px 6px 0;font-size:.86rem;line-height:1.45;
+  margin:6px 0;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.hblock[data-blocked="read_only"]{border-color:#2563eb;background:#eff6ff}
+.hblock[data-blocked="needs_connection"]{border-color:#9ca3af;background:#f9fafb}
+.hblock p{margin:0}
+.hblock-msg{font-weight:600}
+.hblock-next,.hblock-rollback{color:#374151}
+.hblock-missing{margin:0 0 0 18px;padding:0;font-size:.84rem}
+.hblock-cmd{margin:0;align-self:stretch;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:.8rem;background:#f8fafc;border:1px solid #d1d5db;border-radius:6px;
+  padding:7px 9px;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all}
+.hblock-btn{min-height:32px;padding:4px 12px;font-size:.84rem}
+[data-notice] .hblock{margin:4px 0}
+
+/* "What works now" capability list in the Device setup panel.
+   data-cap-state="ready|setup_required|read_only|needs_connection". */
+.hsetup-caps{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.hsetup-cap{border:1px solid #e5e7eb;border-radius:8px;padding:8px 10px}
+.hsetup-cap-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hsetup-cap-head strong{font-size:.92rem}
+.hsetup-cap-msg{margin:4px 0 0;font-size:.84rem;color:#374151}
+.hsetup-cap-next{margin:2px 0 0;font-size:.8rem;color:#6b7280}
+.hsetup-badge{font-size:.7rem;padding:2px 8px;border-radius:999px;
+  border:1px solid #d1d5db;color:#374151;background:#f9fafb;white-space:nowrap}
+.hsetup-badge[data-cap-state="ready"]{border-color:#86efac;background:#f0fdf4;color:#166534}
+.hsetup-badge[data-cap-state="setup_required"]{border-color:#fcd34d;background:#fffbeb;color:#92400e}
+.hsetup-badge[data-cap-state="read_only"]{border-color:#93c5fd;background:#eff6ff;color:#1e40af}
+.hsetup-badge[data-cap-state="needs_connection"]{border-color:#d1d5db;background:#f3f4f6;color:#4b5563}
+.hsetup-cap[data-cap-state="ready"]{border-color:#bbf7d0}
+.hsetup-quiet{margin:4px 0 0;font-size:.84rem;color:#6b7280}
+
+/* Network checks section */
+.hsetup-vbox {
+  margin: 8px 0 12px;
+  padding: 8px;
+  border: 1px solid var(--hsetup-border, #333);
+  border-radius: 4px;
+}
+.hsetup-checkrow {
+  display: flex;
+  gap: 6px;
+  margin: 6px 0;
+  align-items: center;
+}
+.hsetup-checkrow input {
+  flex: 1;
+  min-width: 0;
+}
+.hsetup-checkrow button {
+  flex-shrink: 0;
+}
+.hsetup-disctable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+  font-size: 0.85em;
+}
+.hsetup-disctable th,
+.hsetup-disctable td {
+  padding: 4px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--hsetup-border, #333);
+}
+.hsetup-disctable th {
+  font-weight: 600;
+  opacity: 0.7;
+}

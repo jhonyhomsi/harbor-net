@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approval needed · Harbor Net</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/static/approval-extra.css">
+  <link rel="stylesheet" href="/static/source-badge.css">
+  <script src="/static/session.js"></script>
+  <script src="/static/source-badge.js" defer></script>
+  <script src="/static/setup-form.js" defer></script>
+  <script src="/static/setup-panel.js" defer></script>
+  <link rel="stylesheet" href="/static/setup-panel.css" />
+</head>
+<body>
+<div class="app has-side">
+
+  <nav data-col="nav" aria-label="Main">
+    <div class="topbar">
+      <div class="brand">Harbor Net</div>
+      <div class="nav-links">
+        <a class="nav-link" href="/index.html">Console</a>
+        <a class="nav-link" href="/network.html">Network <span class="status" id="nav-net"></span></a>
+        <a class="nav-link" href="/approval.html" aria-current="page">Approvals <span class="chip chip-accent"><span id="nav-appr"></span><span class="wide-only"> waiting</span></span></a>
+        <a class="nav-link" href="/mikrotik">MikroTik</a>
+        <a class="nav-link nav-wide" href="/index.html#vouchers">Vouchers</a>
+        <a class="nav-link nav-wide" href="/index.html#activity">Activity</a>
+      </div>
+      <span class="meta topbar-meta" id="topbar-meta"></span>
+      <span class="meta topbar-user" id="harbor-user"></span>
+      <button class="topbar-signout" type="button" id="harbor-signout">Sign out</button>
+    </div>
+  </nav>
+
+  <main data-col="main">
+    <noscript><p class="meta">JavaScript is off. The live proposal and the approve, reject and ask controls on this page need it.</p></noscript>
+
+    <header class="page-head">
+      <h1 class="page-title">Approval needed</h1>
+<p class="srcbadge-wrap"><span class="srcbadge" data-source-badge data-src="unknown">Source unknown</span></p>
+      <span class="meta" id="page-meta">Loading proposal…</span>
+    </header>
+
+    <section data-card data-focal="approval" aria-labelledby="chg-title">
+      <div class="card-head">
+        <h2 class="card-title" id="chg-title">Loading proposal…</h2>
+        <span class="chip chip-accent" id="status-chip">Loading</span>
+      </div>
+      <p class="msg-body" id="decided-note" style="display:none"></p>
+      <div class="actions phone-only" id="actions-phone" role="group" aria-label="Decide on this change">
+        <a class="btn btn-risk" href="#confirm-top" id="link-approve-phone">Approve</a>
+        <button class="btn" type="button" id="btn-reject-phone">Reject</button>
+        <button class="btn btn-primary" type="button" id="btn-apply-run-phone" style="display:none">Show the command to run</button>
+      </div>
+      <div class="confirm phone-only" data-card id="confirm-top" role="alertdialog" aria-labelledby="cf-top-title">
+        <p class="card-title" id="cf-top-title">Approve this change for <span id="cf-top-device">the target device</span>?</p>
+        <p class="sub">The console records your decision. It never sends the change to the device: after approval it shows the command for you to run yourself.</p>
+        <div class="actions">
+          <button class="btn btn-danger" type="button" id="btn-apply-phone">Approve for <span id="apply-phone-device">target</span></button>
+          <a class="btn" href="#chg-title">Cancel</a>
+        </div>
+      </div>
+
+      <div id="proposal-body">
+      <span class="label" id="exact-label">Exact change</span>
+      <div class="diff" role="group" aria-label="Rule list before and after" id="diff"></div>
+
+      <div class="tool">
+        <div class="tool-head"><span>Command to run on the device</span><span id="command-device"></span></div>
+        <pre class="code" id="command"></pre>
+      </div>
+
+      <span class="label">What it affects</span>
+      <dl class="kv">
+        <dt>Device</dt><dd id="impact-device"></dd>
+        <dt>Blocks</dt><dd id="impact-blocks"></dd>
+        <dt>Still allowed</dt><dd id="impact-still-allowed"></dd>
+        <dt>Not affected</dt><dd id="impact-not-affected"></dd>
+        <dt>Last 24 hours</dt><dd id="impact-last-24h"></dd>
+        <dt>Undo</dt><dd id="rollback"></dd>
+      </dl>
+
+      <div class="actions" id="actions-main">
+        <a class="btn btn-risk" href="#confirm-apply" id="link-approve">Approve</a>
+        <button class="btn" type="button" id="btn-reject">Reject</button>
+        <button class="btn btn-primary" type="button" id="btn-apply-run" style="display:none">Show the command to run</button>
+        <a class="btn" href="#ask-form">Ask for changes</a>
+      </div>
+      <div class="confirm" data-card id="confirm-apply" role="alertdialog" aria-labelledby="cf-title">
+        <p class="card-title" id="cf-title">Approve this change for <span id="cf-device">the target device</span>?</p>
+        <p class="sub">The console records your decision. It never sends the change to the device: after approval it shows the command for you to run yourself.</p>
+        <div class="actions">
+          <button class="btn btn-danger" type="button" id="btn-apply-main">Approve for <span id="apply-main-device">target</span></button>
+          <a class="btn" href="#chg-title">Cancel</a>
+        </div>
+      </div>
+
+      <div class="tool" id="apply-result" role="status" style="display:none"></div>
+      </div>
+      <p class="sub approval-note" id="empty-note" style="display:none">Change requests appear here when one is recorded; you can then approve or reject it and get the exact command to run on the device.</p>
+    </section>
+
+    <section class="thread" id="reason-section" aria-label="Why the agent proposed this">
+      <article class="msg" data-card data-from="agent">
+        <div class="msg-who"><span>Agent</span><span id="reason-time"></span><span>Why this change</span></div>
+        <p class="msg-body" id="reason">Loading…</p>
+        <div class="tool" id="conn-box" style="display:none">
+          <div class="tool-head"><span>Tool result</span><span>firewall.connection_log</span><span id="conn-time"></span></div>
+          <pre class="code" id="conn-log"></pre>
+        </div>
+      </article>
+    </section>
+
+    <form class="composer" data-card id="ask-form" action="#">
+      <label for="ask-msg">Ask the agent to change the proposal</label>
+      <textarea id="ask-msg" placeholder="Describe the change you want"></textarea>
+      <div class="actions">
+        <button class="btn btn-primary" type="submit" id="ask-send">Send</button>
+        <span class="meta">A changed proposal comes back here for approval.</span>
+      </div>
+      <p class="msg-body" id="ask-reply" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <aside data-col="side" aria-label="Approval details">
+    <section data-card>
+      <div class="card-head">
+        <h2 class="card-title">If you approve</h2>
+      </div>
+      <ol class="plain" id="steps"></ol>
+    </section>
+
+    <section data-card>
+      <div class="card-head">
+        <h2 class="card-title">Network now</h2>
+        <a href="network.html">Overview</a>
+      </div>
+      <dl class="kv" id="net-now"></dl>
+    </section>
+
+    <section data-card>
+      <div class="card-head">
+        <h2 class="card-title">Recent activity</h2>
+        <a href="/index.html#activity">All activity</a>
+      </div>
+      <ol class="plain" id="activity"></ol>
+    </section>
+  </aside>
+
+</div>
+<script src="/static/api.js"></script>
+<script src="/static/approval.js"></script>
+</body>
+</html>

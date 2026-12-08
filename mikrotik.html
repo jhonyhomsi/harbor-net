@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MikroTik · Harbor Net</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/static/mikrotik.css">
+</head>
+<body>
+<noscript><p class="sub">This page needs JavaScript to manage routers.</p></noscript>
+<div class="mt-page">
+  <div class="topbar">
+    <div class="brand">Harbor Net</div>
+    <div class="nav-links">
+      <a class="nav-link" href="/index.html">Console</a>
+      <a class="nav-link" href="/network.html">Network</a>
+      <a class="nav-link" href="/approval.html">Approvals</a>
+      <a class="nav-link" href="/mikrotik" aria-current="page">MikroTik</a>
+      <a class="nav-link nav-wide" href="/index.html#vouchers">Vouchers</a>
+      <a class="nav-link nav-wide" href="/index.html#activity">Activity</a>
+    </div>
+    <span class="meta topbar-meta" id="mt-user"></span>
+    <button class="mt-mini" type="button" id="mt-signout">Sign out</button>
+  </div>
+  <main class="mt-main">
+
+    <section id="mt-list-view" style="display:none">
+      <div class="mt-head">
+        <h1 class="page-title">MikroTik routers</h1>
+        <button class="btn btn-primary" type="button" id="mt-add-btn">Add router</button>
+      </div>
+      <p class="sub">Routers saved here are managed through the RouterOS REST API (RouterOS 7.1 or newer, with the www-ssl or www service enabled on the router). This server connects to the router, so the router must be reachable from this server.</p>
+      <p class="mt-note" id="mt-list-note" role="status" style="display:none"></p>
+
+      <form id="mt-router-form" class="mt-form mt-box" style="display:none" autocomplete="off">
+        <h2 class="card-title" id="mt-form-title">Add router</h2>
+        <div class="mt-form-grid">
+          <label class="mt-field" for="mt-f-name">Name
+            <input class="mt-input" id="mt-f-name" maxlength="64" required>
+          </label>
+          <label class="mt-field" for="mt-f-host">Address (IP or host name)
+            <input class="mt-input" id="mt-f-host" maxlength="253" required placeholder="192.168.88.1">
+          </label>
+          <label class="mt-field" for="mt-f-port">Port (empty: uses the selected connection default)
+            <input class="mt-input" id="mt-f-port" type="number" min="1" max="65535">
+          </label>
+          <label class="mt-field" for="mt-f-user">Router username
+            <input class="mt-input" id="mt-f-user" maxlength="64" required autocomplete="off">
+          </label>
+          <label class="mt-field" for="mt-f-pass"><span id="mt-pass-label">Router password</span>
+            <input class="mt-input" id="mt-f-pass" type="password" maxlength="512" autocomplete="new-password">
+          </label>
+          <label class="mt-field" for="mt-f-timeout">Timeout in seconds (2 to 30)
+            <input class="mt-input" id="mt-f-timeout" type="number" min="2" max="30" value="8" required>
+          </label>
+        </div>
+        <label class="mt-check" for="mt-f-tls"><input type="checkbox" id="mt-f-tls" checked> Use HTTPS. Without it the router password crosses the network unencrypted.</label>
+        <label class="mt-check" for="mt-f-verify"><input type="checkbox" id="mt-f-verify" checked> Check the router's certificate. Turn off only for a self-signed certificate on a network you trust.</label>
+        <label class="mt-field" for="mt-f-ca">CA certificate file (optional)
+          <input class="mt-input" id="mt-f-ca" maxlength="512" placeholder="/path/to/ca.pem">
+        </label>
+        <label class="mt-check" for="mt-f-transport"><input type="checkbox" id="mt-f-transport"> Use the native RouterOS API (port 8729). Faster and more complete than REST, but the password crosses the network unencrypted unless the router also uses TLS.</label>
+        <p class="sub">The password is stored encrypted on this server and is never shown again.</p>
+        <p class="mt-note" id="mt-form-note" role="alert" style="display:none"></p>
+        <div class="actions">
+          <button class="btn btn-primary" type="submit" id="mt-form-save">Save router</button>
+          <button class="btn" type="button" id="mt-form-cancel">Cancel</button>
+        </div>
+      </form>
+
+      <div id="mt-routers" class="mt-cards"></div>
+
+      <div class="mt-box">
+        <h2 class="card-title">Manage the router directly with WinBox</h2>
+        <p class="sub">If you have MikroTik WinBox installed on a computer that can reach the router, you can open a saved router straight in it. WinBox connects to the router's native API on port 8291. This console does not open WinBox for you and never sends it a password.</p>
+        <ol class="mt-steps">
+          <li>Open WinBox and, on the <strong>Quick Connect</strong> tab, enter the router's address and port below.</li>
+          <li>Check <strong>Secret</strong> and paste the router username and password (the same ones saved here).</li>
+          <li>Click <strong>Connect</strong>. WinBox talks to the router over the native API.</li>
+        </ol>
+        <div class="mt-form-grid">
+          <label class="mt-field">Host:port
+            <input class="mt-input mono" id="mt-winbox-target" readonly>
+          </label>
+        </div>
+        <div class="actions">
+          <button class="btn" type="button" id="mt-winbox-copy">Copy host:port</button>
+        </div>
+        <p class="mt-note" id="mt-winbox-note" role="alert" style="display:none"></p>
+        <p class="sub">This copies only the host and port to your clipboard. WinBox asks you for the username and password yourself — never paste a saved password into a web page.</p>
+      </div>
+    </section>
+
+    <section id="mt-work-view" style="display:none">
+      <div class="mt-head">
+        <a class="btn" href="/mikrotik" id="mt-back">All routers</a>
+        <h1 class="page-title" id="mt-work-title"></h1>
+        <span class="meta" id="mt-work-meta"></span>
+      </div>
+      <div class="mt-work">
+        <nav class="mt-menu" id="mt-menu" aria-label="RouterOS menus"></nav>
+        <div class="mt-panel" id="mt-panel"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+<script src="/static/api.js"></script>
+<script src="/static/mikrotik-core.js"></script>
+<script src="/static/mikrotik-list.js"></script>
+<script src="/static/mikrotik-work.js"></script>
+</body>
+</html>

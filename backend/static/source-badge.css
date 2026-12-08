@@ -1,0 +1,8 @@
+.srcbadge{display:inline-flex;align-items:center;gap:.4rem;padding:.2rem .55rem;border-radius:999px;
+font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.02em;text-transform:uppercase;vertical-align:middle}
+.srcbadge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.srcbadge[data-src="live"]{color:#12694a;background:#dff5ea;border:1px solid #9fd9bf}
+.srcbadge[data-src="off"]{color:#8a4b12;background:#fdecd7;border:1px solid #e8c08f}
+.srcbadge[data-src="empty"]{color:#1e4f8a;background:#e3eefb;border:1px solid #a9c6ea}
+.srcbadge[data-src="unknown"]{color:#6b6b6b;background:#eee;border:1px solid #d6d6d6}
+.srcbadge-wrap{margin:.5rem 0}

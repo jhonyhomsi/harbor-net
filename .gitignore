@@ -1,0 +1,32 @@
+# python
+__pycache__/
+*.pyc
+.venv/
+backend/.venv/
+
+# runtime database (created empty on first start; backend/reset_db.py empties it again)
+backend/data/*.db
+backend/data/*.sqlite
+backend/data/*.sqlite3
+
+# device credentials and live inventory - NEVER commit
+.env
+*.env
+backend/config/credentials*
+backend/config/inventory.local.*
+*.pem
+*.key
+
+# editor/agent backup artifacts
+*.odybak
+*.odybak-*
+*.bak
+
+# MikroTik encryption keys
+backend/config/mikrotik.key
+backend/config/*.key
+# backup files (widened: covers .bak, .bak-ca, .bak2, etc.)
+*.bak*
+# sqlite sidecars and db backups
+backend/data/*.db-*
+backend/data/*.db.*

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approval needed · Harbor Net</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app has-side">
+
+  <nav data-col="nav" aria-label="Main">
+    <div class="topbar">
+      <div class="brand">Harbor Net</div>
+      <div class="nav-links">
+        <a class="nav-link" href="index.html">Console</a>
+        <a class="nav-link" href="network.html">Network <span class="status" data-state="down">1 down</span></a>
+        <a class="nav-link" href="approval.html" aria-current="page">Approvals <span class="chip chip-accent">1<span class="wide-only"> waiting</span></span></a>
+        <a class="nav-link nav-wide" href="#">Vouchers</a>
+        <a class="nav-link nav-wide" href="#">Activity</a>
+      </div>
+      <span class="meta topbar-meta">Agent online · checked 07:41</span>
+    </div>
+  </nav>
+
+  <main data-col="main">
+    <header class="page-head">
+      <h1 class="page-title">Approval needed</h1>
+      <span class="meta">Proposed 06:58 · nothing applied yet</span>
+    </header>
+
+    <section data-card data-focal="approval" aria-labelledby="chg-title">
+      <div class="card-head">
+        <h2 class="card-title" id="chg-title">Add a firewall rule on fw-main-01</h2>
+        <span class="chip chip-accent">Waiting for you</span>
+      </div>
+      <p class="msg-body">Block the robotics lab laptops from reaching the staff VLAN. The agent will not run this until you approve it.</p>
+      <div class="actions phone-only" role="group" aria-label="Decide on this change">
+        <a class="btn btn-risk" href="#confirm-top">Approve and apply</a>
+        <a class="btn" href="index.html">Reject</a>
+      </div>
+      <div class="confirm phone-only" data-card id="confirm-top" role="alertdialog" aria-labelledby="cf-top-title">
+        <p class="card-title" id="cf-top-title">Apply this rule to fw-main-01 now?</p>
+        <p class="sub">The robotics lab loses access to the staff VLAN straight away. The agent exports the config first and uses safe mode.</p>
+        <div class="actions">
+          <button class="btn btn-danger" type="button">Apply to fw-main-01</button>
+          <a class="btn" href="#chg-title">Cancel</a>
+        </div>
+      </div>
+
+      <span class="label">Exact change: /ip firewall filter, chain forward</span>
+      <div class="diff" role="group" aria-label="Rule list before and after">
+        <div class="diff-line" data-op="ctx"><span class="diff-sign"> </span><span class="diff-text">6  accept  src=vlan20-students  dst=internet</span></div>
+        <div class="diff-line" data-op="add"><span class="diff-sign">+</span><span class="diff-text">7  drop    src=robotics-lab  dst=vlan10-staff  comment=block-robotics-to-staff</span></div>
+        <div class="diff-line" data-op="ctx"><span class="diff-sign"> </span><span class="diff-text">8  accept  src=vlan20-students  dst=srv-print-01:631  (was rule 7)</span></div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-head"><span>Command it will run</span><span>fw-main-01</span></div>
+        <pre class="code">/ip firewall filter add chain=forward action=drop src-address-list=robotics-lab dst-address-list=vlan10-staff place-before=7 comment="block-robotics-to-staff"</pre>
+      </div>
+
+      <span class="label">What it affects</span>
+      <dl class="kv">
+        <dt>Device</dt><dd>fw-main-01 only. fw-main-02 is not changed.</dd>
+        <dt>Blocks</dt><dd>12 robotics lab laptops (robotics-lab, 10.20.40.0/26) from VLAN 10 Staff (10.10.200.0/22).</dd>
+        <dt>Still allowed</dt><dd>Internet, printing, and the rest of VLAN 20 Students.</dd>
+        <dt>Not affected</dt><dd>Staff, Guest Wi-Fi, CCTV, servers and the 3 remote sites.</dd>
+        <dt>Last 24 hours</dt><dd>214 connections would have been blocked, 2 of them to srv-files-01.</dd>
+        <dt>Undo</dt><dd>Config exported first. Safe mode removes the rule if fw-main-01 stops answering within 5 minutes.</dd>
+      </dl>
+
+      <div class="actions">
+        <a class="btn btn-risk" href="#confirm-apply">Approve and apply</a>
+        <a class="btn" href="index.html">Reject</a>
+        <a class="btn" href="#ask">Ask for changes</a>
+      </div>
+      <div class="confirm" data-card id="confirm-apply" role="alertdialog" aria-labelledby="cf-title">
+        <p class="card-title" id="cf-title">Apply this rule to fw-main-01 now?</p>
+        <p class="sub">The robotics lab loses access to the staff VLAN straight away. The agent exports the config first and uses safe mode.</p>
+        <div class="actions">
+          <button class="btn btn-danger" type="button">Apply to fw-main-01</button>
+          <a class="btn" href="#chg-title">Cancel</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="thread" aria-label="Why the agent proposed this">
+      <article class="msg" data-card data-from="agent">
+        <div class="msg-who"><span>Agent</span><span>06:58</span><span>Why this change</span></div>
+        <p class="msg-body">The robotics laptops can reach staff machines, which the VLAN plan does not allow. Most of the traffic goes to the floor 2 staff printer. 2 connections went to the file server. If the lab needs that share, tell me and I will add an exception before applying.</p>
+        <div class="tool">
+          <div class="tool-head"><span>Tool result</span><span>firewall.connection_log</span><span>06:52:10</span></div>
+          <pre class="code">src robotics-lab   dst vlan10-staff   last 24 h
+connections 214    laptops 9 of 12
+10.10.2.15   prn-staff-f2      212
+10.10.200.21   srv-files-01:445    2</pre>
+        </div>
+      </article>
+    </section>
+
+    <form class="composer" data-card id="ask" action="#" onsubmit="return false">
+      <label for="msg">Ask the agent to change the proposal</label>
+      <textarea id="msg" placeholder="For example: allow srv-files-01 for the robotics lab"></textarea>
+      <div class="actions">
+        <button class="btn btn-primary" type="submit">Send</button>
+        <span class="meta">A changed proposal comes back here for approval.</span>
+      </div>
+    </form>
+  </main>
+
+  <aside data-col="side" aria-label="Approval details">
+    <section data-card>
+      <div class="card-head">
+        <h2 class="card-title">If you approve</h2>
+      </div>
+      <ol class="plain">
+        <li class="tl-item"><span class="meta">Step 1</span><span>Export the fw-main-01 config to srv-files-01.</span></li>
+        <li class="tl-item"><span class="meta">Step 2</span><span>Turn on safe mode.</span></li>
+        <li class="tl-item"><span class="meta">Step 3</span><span>Add the rule before rule 7.</span></li>
+        <li class="tl-item"><span class="meta">Step 4</span><span>Test from lab-rb-03: staff blocked, internet allowed.</span></li>
+        <li class="tl-item"><span class="meta">Step 5</span><span>Leave safe mode only if fw-main-01 still answers.</span></li>
+      </ol>
+    </section>
+
+    <section data-card>
+      <div class="card-head">
+        <h2 class="card-title">Network now</h2>
+        <a href="network.html">Overview</a>
+      </div>
+      <dl class="kv">
+        <dt>Firewalls</dt><dd class="status" data-state="up">2 up</dd>
+        <dt>Switches</dt><dd class="status" data-state="warn">1 degraded</dd>
+        <dt>Access points</dt><dd class="status" data-state="up">12 up</dd>
+        <dt>Servers</dt><dd class="status" data-state="up">2 up</dd>
+        <dt>CCTV</dt><dd class="status" data-state="down">1 down</dd>
+        <dt>Lab laptops</dt><dd class="status" data-state="up">44 up</dd>
+        <dt>Remote sites</dt><dd class="status" data-state="up">3 up</dd>
+      </dl>
+    </section>
+
+    <section data-card>
+      <div class="card-head">
+        <h2 class="card-title">Since Monday 16:05</h2>
+        <a href="#">All activity</a>
+      </div>
+      <ol class="plain">
+        <li class="tl-item"><span class="meta">16:30</span><span>Issued 3 guest vouchers you asked for.</span></li>
+        <li class="tl-item"><span class="meta">19:00</span><span>Checked firmware on 12 access points. All current.</span></li>
+        <li class="tl-item"><span class="meta">02:47</span><span>Confirmed backup of srv-files-01 and srv-dc-01.</span></li>
+        <li class="tl-item"><span class="meta">05:12</span><span>Noticed cam-gate-02 stopped replying. Changed nothing.</span></li>
+        <li class="tl-item"><span class="meta">06:58</span><span>Drafted the firewall change above. Not applied.</span></li>
+        <li class="tl-item"><span class="meta">07:43</span><span>Made 6 guest Wi-Fi vouchers for the parent meeting.</span></li>
+      </ol>
+    </section>
+  </aside>
+
+</div>
+</body>
+</html>

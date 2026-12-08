@@ -1,0 +1,44 @@
+# Harbor Net device inventory - EXAMPLE
+#
+# Copy to inventory.local.yml and edit. inventory.local.* is gitignored.
+# Never put a password, community string or key in this file. Use a `refs`
+# entry naming an environment variable instead; the loader rejects literals.
+version: 1
+
+defaults:
+  timeout: 3.0
+
+devices:
+  - name: fw-edge-01
+    host: 10.20.0.1
+    driver: icmp
+    group: firewall
+    site: main-building
+
+  - name: sw-f1-a
+    host: 10.20.1.11
+    driver: snmp
+    group: switch
+    site: main-building
+    options:
+      snmp_version: "2c"
+    refs:
+      snmp_community: HARBOR_SNMP_COMMUNITY_MAIN
+
+  - name: sw-f3-core
+    host: 10.20.1.13
+    driver: ssh
+    group: switch
+    site: main-building
+    timeout: 8.0
+    options:
+      device_type: cisco_ios
+    refs:
+      ssh_username: HARBOR_SSH_USER
+      ssh_password: HARBOR_SSH_PASS
+
+  - name: cam-gate-02
+    host: 10.20.40.22
+    driver: icmp
+    group: cctv
+    site: main-building

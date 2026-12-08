@@ -1,0 +1,221 @@
+/* school-net-console shared stylesheet.
+   Every raw value lives in :root. Layout hooks the HTML must use:
+   [data-col="nav|main|side"] columns, [data-card] cards,
+   [data-focal] the one focal element per screen,
+   [data-state="up|warn|down"] status (shape + word, never colour alone). */
+:root{
+  /* colour */
+  --bg:#f4f2ee;
+  --surface-1:#ffffff;
+  --surface-2:#ebe8e2;
+  --border:#d6d1c8;
+  --text-1:#1f2328;
+  --text-2:#4a4f57;
+  --text-3:#5f636b;
+  --accent:#3346b8;
+  --on-fill:#ffffff;
+  --ok:#2a6e35;
+  --warn:#8a5a00;
+  --danger:#b3261e;
+  /* type: 2 families, 7 sizes, 3 weights */
+  --font-sans:system-ui,"Segoe UI",Roboto,Ubuntu,sans-serif;
+  --font-mono:ui-monospace,"Cascadia Mono","DejaVu Sans Mono",monospace;
+  --fs-meta:12px;
+  --fs-mono:13px;
+  --fs-body:14px;
+  --fs-chat:16px;
+  --fs-title:18px;
+  --fs-page:22px;
+  --fs-focal:28px;
+  --fw-regular:400;
+  --fw-medium:500;
+  --fw-bold:600;
+  --lh-tight:1.25;
+  --lh-body:1.5;
+  /* spacing */
+  --s-0:0;
+  --s-1:4px;
+  --s-2:8px;
+  --s-3:12px;
+  --s-4:16px;
+  --s-5:24px;
+  --s-6:32px;
+  /* radius: 3 values */
+  --r-sm:4px;
+  --r-md:8px;
+  --r-pill:999px;
+  /* shadow: 1 style */
+  --shadow:0 2px 8px rgba(31,35,40,.10);
+  /* lines and sizes */
+  --line:1px;
+  --line-strong:2px;
+  --dot:10px;
+  --dot-lg:16px;
+  --tap:40px;
+  --input-min-h:72px;
+  --composer-max-h:160px;
+  --confirm-w:560px;
+  --full:100%;
+  --vh-full:100vh;
+  --side-w:320px;
+  /* grid templates */
+  --grid-1:minmax(0,1fr);
+  --cols-main-side:minmax(0,1fr) var(--side-w);
+  --rows-app:auto minmax(0,1fr);
+  --span-all:1 / -1;
+  --grid-pair:repeat(2,minmax(0,1fr));
+  --grid-cards:repeat(auto-fit,minmax(min(100%,260px),1fr));
+  --grid-summary:repeat(auto-fit,minmax(min(100%,150px),1fr));
+  --grid-dev:minmax(0,2fr) minmax(0,1.2fr) minmax(0,1.4fr) minmax(0,2.4fr);
+  --grid-kv:max-content minmax(0,1fr);
+  --grid-diff:2ch minmax(0,1fr);
+  --grid-tl:6ch minmax(0,1fr);
+  --tri:polygon(50% 0,100% 100%,0 100%);
+  --grid-split:repeat(auto-fit,minmax(min(100%,360px),1fr));
+  --grid-composer:minmax(0,1fr) max-content;
+  --grid-dev-phone:minmax(0,1fr) max-content max-content;
+  --order-first:-1;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:var(--s-0);padding:var(--s-0)}
+h1,h2,h3,p,ul,ol,dl,dd,figure,pre{margin:var(--s-0)}
+ul.plain,ol.plain{list-style:none;padding:var(--s-0)}
+body{background:var(--bg);color:var(--text-1);font-family:var(--font-sans);font-size:var(--fs-body);font-weight:var(--fw-regular);line-height:var(--lh-body);overflow-wrap:anywhere}
+a{color:var(--accent)}
+:focus-visible{outline:var(--line-strong) solid var(--accent);outline-offset:var(--line-strong)}
+
+/* layout: columns */
+.app{display:grid;grid-template-columns:var(--grid-1);grid-template-rows:var(--rows-app);min-height:var(--vh-full)}
+.app.has-side{grid-template-columns:var(--cols-main-side)}
+[data-col]{min-width:var(--s-0);padding:var(--s-5);display:flex;flex-direction:column;gap:var(--s-4)}
+[data-col="nav"]{grid-column:var(--span-all);background:var(--surface-2);border-bottom:var(--line) solid var(--border);padding:var(--s-3) var(--s-5)}
+[data-col="side"]{background:var(--surface-2);border-left:var(--line) solid var(--border)}
+
+/* navigation */
+.brand{font-size:var(--fs-title);font-weight:var(--fw-bold);line-height:var(--lh-tight);padding-bottom:var(--s-4)}
+.nav-link{display:flex;align-items:center;justify-content:space-between;gap:var(--s-2);min-height:var(--tap);padding:var(--s-2) var(--s-3);border-radius:var(--r-md);color:var(--text-1);font-weight:var(--fw-medium);text-decoration:none}
+.nav-link[aria-current="page"]{background:var(--surface-1);color:var(--accent);font-weight:var(--fw-bold)}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-5)}
+.topbar .brand{padding-bottom:var(--s-0)}
+.nav-links{display:flex;align-items:center;gap:var(--s-1)}
+.nav-links .nav-link{flex:none;white-space:nowrap}
+.topbar-meta{margin-left:auto;white-space:nowrap}
+
+/* headings and text */
+.page-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-2) var(--s-4)}
+.page-title{font-size:var(--fs-page);font-weight:var(--fw-bold);line-height:var(--lh-tight)}
+.card-title{font-size:var(--fs-title);font-weight:var(--fw-bold);line-height:var(--lh-tight)}
+.focal-count{font-size:var(--fs-focal);font-weight:var(--fw-bold);line-height:var(--lh-tight)}
+.sub{color:var(--text-2)}
+.meta{font-size:var(--fs-meta);color:var(--text-3)}
+.mono{font-family:var(--font-mono);font-size:var(--fs-mono)}
+
+/* cards */
+[data-card]{min-width:var(--s-0);background:var(--surface-1);border:var(--line) solid var(--border);border-radius:var(--r-md);padding:var(--s-4);display:flex;flex-direction:column;gap:var(--s-3)}
+.card-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-2) var(--s-4)}
+.grid-cards{display:grid;grid-template-columns:var(--grid-cards);gap:var(--s-4)}
+.summary{display:grid;grid-template-columns:var(--grid-summary);gap:var(--s-3)}
+
+/* focal element: the only lifted thing on a screen */
+[data-focal]{box-shadow:var(--shadow);border-width:var(--line-strong)}
+[data-focal][data-state="down"]{border-color:var(--danger)}
+[data-focal="approval"]{border-color:var(--accent)}
+.focal-count.status{font-weight:var(--fw-bold);gap:var(--s-3)}
+.focal-count.status::before{width:var(--dot-lg);height:var(--dot-lg)}
+.split{display:grid;grid-template-columns:var(--grid-split);gap:var(--s-3) var(--s-4);align-items:start}
+
+/* status: shape + word; only the shape is coloured */
+.status{display:inline-flex;align-items:center;gap:var(--s-2);color:var(--text-1);font-weight:var(--fw-medium);white-space:nowrap}
+.status::before{content:"";display:inline-block;flex:none;width:var(--dot);height:var(--dot);background:var(--text-3)}
+.status[data-state="up"]::before{background:var(--ok);border-radius:var(--r-pill)}
+.status[data-state="warn"]::before{background:var(--warn);clip-path:var(--tri)}
+.status[data-state="down"]::before{background:var(--danger)}
+
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:var(--s-1);padding:var(--s-0) var(--s-2);border:var(--line) solid var(--border);border-radius:var(--r-pill);background:var(--surface-1);color:var(--text-2);font-size:var(--fs-meta);white-space:nowrap}
+.chip-accent{border-color:var(--accent);color:var(--accent)}
+
+/* device list (table on desktop, stacked on phone) */
+.devlist{display:flex;flex-direction:column}
+.devrow{display:grid;grid-template-columns:var(--grid-dev);gap:var(--s-1) var(--s-4);align-items:baseline;padding:var(--s-2) var(--s-0);border-top:var(--line) solid var(--border)}
+.devrow:first-child{border-top:none}
+.devrow-head{color:var(--text-3);font-size:var(--fs-meta);font-weight:var(--fw-medium)}
+/* Desktop: two device groups side by side, so the down-device card stays the largest block */
+.card-pair{display:grid;grid-template-columns:var(--grid-pair);gap:var(--s-4);align-items:stretch}
+.card-pair .devrow{grid-template-columns:var(--grid-dev-phone)}
+.card-pair .devrow > .sub{grid-column:var(--span-all)}
+.card-pair .devrow-head{display:none}
+.dev-name{font-weight:var(--fw-bold)}
+
+/* key/value (impact, details) */
+.kv{display:grid;grid-template-columns:var(--grid-kv);gap:var(--s-1) var(--s-4)}
+.kv dt{color:var(--text-3);white-space:nowrap}
+
+/* conversation */
+.thread{display:flex;flex-direction:column;gap:var(--s-4)}
+.msg-who{display:flex;flex-wrap:wrap;gap:var(--s-2);color:var(--text-3);font-size:var(--fs-meta);font-weight:var(--fw-medium)}
+.msg-body{font-size:var(--fs-chat);color:var(--text-1)}
+.msg[data-from="operator"]{background:var(--bg)}
+.tool{display:flex;flex-direction:column;gap:var(--s-2);background:var(--surface-2);border:var(--line) solid var(--border);border-radius:var(--r-sm);padding:var(--s-3)}
+.tool-head{display:flex;flex-wrap:wrap;gap:var(--s-2);color:var(--text-2);font-size:var(--fs-meta);font-weight:var(--fw-medium)}
+.code{font-family:var(--font-mono);font-size:var(--fs-mono);color:var(--text-1);white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* timeline: what the agent did */
+.tl-item{display:grid;grid-template-columns:var(--grid-tl);gap:var(--s-3);padding:var(--s-2) var(--s-0);border-top:var(--line) solid var(--border)}
+.tl-item:first-child{border-top:none}
+
+/* diff of a proposed change */
+.diff{display:flex;flex-direction:column;background:var(--surface-2);border:var(--line) solid var(--border);border-radius:var(--r-sm)}
+.diff-line{display:grid;grid-template-columns:var(--grid-diff);gap:var(--s-2);padding:var(--s-1) var(--s-3);font-family:var(--font-mono);font-size:var(--fs-mono);color:var(--text-1)}
+.diff-sign{color:var(--text-2);font-weight:var(--fw-bold)}
+.diff-line[data-op="del"] .diff-text{color:var(--text-2);text-decoration:line-through}
+.diff-line[data-op="add"]{background:var(--surface-1);font-weight:var(--fw-bold)}
+
+/* forms */
+.field{display:flex;flex-direction:column;gap:var(--s-1)}
+label,.label{color:var(--text-2);font-weight:var(--fw-medium);white-space:nowrap}
+.input,textarea,select{width:var(--full);min-height:var(--tap);padding:var(--s-2) var(--s-3);font:inherit;color:var(--text-1);background:var(--surface-1);border:var(--line) solid var(--text-3);border-radius:var(--r-sm)}
+textarea{min-height:var(--input-min-h);resize:vertical}
+.composer{display:flex;flex-direction:column;gap:var(--s-2)}
+/* pinned message box: stays at the bottom of the window while the thread scrolls */
+.composer[data-pin]{position:sticky;bottom:var(--s-0);display:grid;grid-template-columns:var(--grid-composer);gap:var(--s-2) var(--s-3);padding:var(--s-3)}
+.composer[data-pin] label,.composer[data-pin] .meta{grid-column:var(--span-all)}
+.composer[data-pin] textarea{min-height:var(--tap)}
+.composer[data-pin] .actions{display:contents}
+/* bottom space so the last message scrolls clear of the pinned box */
+.thread:has(+ .composer[data-pin]){padding-bottom:var(--s-5)}
+.actions{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+
+/* buttons: risky = outline at rest, filled only inside .confirm */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:var(--tap);padding:var(--s-2) var(--s-4);font:inherit;font-weight:var(--fw-medium);color:var(--text-1);background:var(--surface-1);border:var(--line) solid var(--text-3);border-radius:var(--r-md);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--on-fill)}
+.btn-risk{border:var(--line) solid var(--danger)}
+.confirm{width:var(--full);max-width:var(--confirm-w);box-shadow:var(--shadow);padding:var(--s-5)}
+.confirm .btn-danger{background:var(--danger);border-color:var(--danger);color:var(--on-fill)}
+
+/* phone (390px wide): one column, nothing scrolls sideways.
+   The breakpoint is the one raw value outside :root: CSS does not allow var() in media queries. */
+/* confirmation: hidden until an Approve link targets it; phone-only decide bar */
+.confirm:not(:target){display:none}
+.phone-only{display:none}
+
+@media (max-width:760px){
+  .app,.app.has-side{grid-template-columns:var(--grid-1)}
+  [data-col]{padding:var(--s-4)}
+  [data-col="nav"]{padding:var(--s-3) var(--s-4)}
+  .nav-links{order:1;width:var(--full);overflow-x:auto}
+  [data-col="side"]{border-left:none;border-top:var(--line) solid var(--border)}
+  .devrow{grid-template-columns:var(--grid-dev-phone)}
+  .devrow > .sub{grid-column:var(--span-all)}
+  .devrow-head{display:none}
+  .kv{grid-template-columns:var(--grid-1)}
+  .card-pair{grid-template-columns:var(--grid-1)}
+  .nav-wide,.wide-only{display:none}
+  .nav-links .nav-link{padding:var(--s-2)}
+  [data-col="side"] > [data-phone-first]{order:var(--order-first)}
+  .phone-only{display:flex}
+  /* pinned box: one line at rest, grows while typing; Send matches the one-line height */
+  .composer[data-pin] textarea{field-sizing:content;min-height:var(--tap);max-height:var(--composer-max-h);resize:none}
+  .composer[data-pin] .btn{align-self:end}
+}

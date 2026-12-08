@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent console · Harbor Net</title>
+<link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/static/source-badge.css">
+  <script src="/static/session.js"></script>
+  <script src="/static/source-badge.js" defer></script>
+  <script src="/static/setup-form.js" defer></script>
+  <script src="/static/setup-panel.js" defer></script>
+  <link rel="stylesheet" href="/static/setup-panel.css" />
+</head>
+<body>
+<noscript><p class="sub">This console needs JavaScript to show live network data.</p></noscript>
+<div class="app has-side">
+
+  <nav data-col="nav" aria-label="Main">
+    <div class="topbar">
+      <div class="brand">Harbor Net</div>
+      <div class="nav-links">
+        <a class="nav-link" href="/index.html" aria-current="page">Console</a>
+        <a class="nav-link" href="/network.html">Network <span class="status" id="nav-net"></span></a>
+        <a class="nav-link" href="/approval.html">Approvals <span class="chip chip-accent"><span id="nav-appr"></span><span class="wide-only"> waiting</span></span></a>
+        <a class="nav-link" href="/mikrotik">MikroTik</a>
+        <a class="nav-link nav-wide" href="/index.html#vouchers">Vouchers</a>
+        <a class="nav-link nav-wide" href="/index.html#activity">Activity</a>
+      </div>
+      <span class="meta topbar-meta" id="agent-status"></span>
+      <span class="meta topbar-user" id="harbor-user"></span>
+      <button class="topbar-signout" type="button" id="harbor-signout">Sign out</button>
+    </div>
+  </nav>
+
+  <main data-col="main">
+    <header class="page-head">
+      <h1 class="page-title">Agent console</h1>
+<p class="srcbadge-wrap"><span class="srcbadge" data-source-badge data-src="unknown">Source unknown</span></p>
+      <span class="meta" id="page-meta"></span>
+    </header>
+
+    <section class="thread" aria-label="Conversation">
+      <div id="thread"></div>
+    </section>
+
+    <form class="composer" id="composer" data-card data-pin action="#" onsubmit="return false">
+      <label for="msg">Message the agent</label>
+      <textarea id="msg" placeholder="Changes wait for your approval"></textarea>
+      <div class="actions">
+        <label class="model-pick" for="agent-model">Model</label>
+        <select id="agent-model" name="agent-model">
+          <option value="">Loading models...</option>
+        </select>
+        <span class="meta" id="agent-model-note"></span>
+        <button class="btn btn-primary" id="send" type="submit">Send</button>
+      </div>
+    </form>
+  </main>
+
+  <aside data-col="side" aria-label="Since you last looked">
+    <section data-card>
+      <div class="card-head">
+        <h2 class="card-title">Network now</h2>
+        <a href="network.html">Overview</a>
+      </div>
+      <dl class="kv" id="net-now"></dl>
+      <div id="net-empty" style="display:none"></div>
+      <div class="actions" id="net-actions"></div>
+    </section>
+
+    <section data-card>
+      <div class="card-head">
+        <h2 class="card-title">Waiting for you</h2>
+        <span class="chip chip-accent" id="waiting-count"></span>
+      </div>
+      <div class="sub" id="waiting"></div>
+      <div class="actions">
+        <a class="btn" href="approval.html" id="review-link" style="display:none">Review change</a>
+      </div>
+    </section>
+
+    <section data-card>
+      <div class="card-head">
+        <h2 class="card-title">Guest vouchers</h2>
+        <a href="/index.html#vouchers">Vouchers</a>
+      </div>
+      <p class="sub" id="vouchers"></p>
+    </section>
+
+    <section data-card data-phone-first>
+      <div class="card-head">
+        <h2 class="card-title" id="since-title">Since you last looked</h2>
+        <a href="/index.html#activity">All activity</a>
+      </div>
+      <ol class="plain" id="activity"></ol>
+    </section>
+  </aside>
+
+</div>
+<script src="/static/api.js"></script>
+<script src="/static/console.js"></script>
+</body>
+</html>

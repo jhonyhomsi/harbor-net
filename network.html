@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network overview · Harbor Net</title>
+<link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/static/source-badge.css">
+  <script src="/static/session.js"></script>
+  <script src="/static/source-badge.js" defer></script>
+  <script src="/static/setup-form.js" defer></script>
+  <script src="/static/setup-panel.js" defer></script>
+  <link rel="stylesheet" href="/static/setup-panel.css" />
+</head>
+<body>
+<noscript><p class="sub">This page needs JavaScript to load live network data.</p></noscript>
+<div class="app has-side">
+
+  <nav data-col="nav" aria-label="Main">
+    <div class="topbar">
+      <div class="brand">Harbor Net</div>
+      <div class="nav-links">
+        <a class="nav-link" href="/index.html">Console</a>
+        <a class="nav-link" href="/network.html" aria-current="page">Network <span class="status" id="nav-net"></span></a>
+        <a class="nav-link" href="/approval.html">Approvals <span class="chip chip-accent" id="nav-appr"></span></a>
+        <a class="nav-link" href="/mikrotik">MikroTik</a>
+        <a class="nav-link nav-wide" href="/index.html#vouchers">Vouchers</a>
+        <a class="nav-link nav-wide" href="/index.html#activity">Activity</a>
+      </div>
+      <span class="meta topbar-meta" id="topbar-meta"></span>
+      <span class="meta topbar-user" id="harbor-user"></span>
+      <button class="topbar-signout" type="button" id="harbor-signout">Sign out</button>
+    </div>
+  </nav>
+
+  <main data-col="main">
+    <header class="page-head">
+      <h1 class="page-title">Network overview</h1>
+<p class="srcbadge-wrap"><span class="srcbadge" data-source-badge data-src="unknown">Source unknown</span></p>
+      <span class="meta" id="page-meta"></span>
+    </header>
+
+    <section data-card data-focal="device" id="focal-card" aria-label="Device down">
+      <div class="card-head">
+        <p class="focal-count" id="dev-title"></p>
+        <span class="status" id="dev-status"></span>
+      </div>
+      <div class="split" id="focal-split" style="display:none">
+      <dl class="kv" id="focal-kv"></dl>
+      <div class="tool">
+        <div class="tool-head"><span>Ports</span><span id="tool-name"></span><span id="tool-time"></span></div>
+        <pre class="code" id="tool-out"></pre>
+      </div>
+      </div>
+      <p class="sub" id="net-empty-hint" style="display:none">Add your switches, firewalls, access points and other devices in Device setup. Once they are connected, their live status shows up here.</p>
+      <div class="actions">
+        <button class="btn btn-primary" type="button" id="open-setup" style="display:none">Open device setup</button>
+        <a class="btn btn-primary" href="index.html" id="ask-port" style="display:none">Ask the agent to check this port</a>
+        <a class="btn btn-risk" id="btn-risk" href="#confirm-poe" style="display:none">Read PoE port state</a>
+        <button class="btn" type="button" id="refresh">Refresh</button>
+        <button class="btn" type="button" id="btn-ping">Ping all devices</button>
+      </div>
+      <div class="tool" id="ping-result" role="status" style="display:none">
+        <div class="tool-head"><span>Ping sweep</span><span id="ping-summary"></span><span id="ping-time"></span></div>
+        <pre class="code" id="ping-out"></pre>
+      </div>
+      <div class="tool" id="port-result" role="status" style="display:none">
+        <div class="tool-head"><span>Port status</span><span id="port-name"></span><span id="port-time"></span></div>
+        <pre class="code" id="port-out"></pre>
+      </div>
+      <div class="confirm" data-card id="confirm-poe" role="alertdialog" aria-labelledby="poe-title">
+        <p class="card-title" id="poe-title">Read the PoE port state now?</p>
+        <p class="sub">This console never power-cycles a port. It reads the port state back from the switch; if the port needs a power-cycle, do it on the switch yourself.</p>
+        <div class="actions">
+          <button class="btn btn-danger" type="button" id="btn-poe">Read port state</button>
+          <a class="btn" href="#dev-title">Cancel</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="phone-only" data-card>
+      <div class="card-head">
+        <h2 class="card-title">Waiting for you</h2>
+        <span class="chip chip-accent" id="nav-appr2"></span>
+      </div>
+      <p class="sub" id="waiting-phone"></p>
+      <div class="actions">
+        <a class="btn btn-primary" href="approval.html" id="review-link-phone" style="display:none">Review change</a>
+      </div>
+    </section>
+
+    <div class="card-pair">
+    <section data-card aria-label="Firewalls and switches">
+      <div class="card-head">
+        <h2 class="card-title">Firewalls and switches</h2>
+        <span class="status" id="badge-core"></span>
+      </div>
+      <div class="devlist" id="list-core">
+        <div class="devrow devrow-head"><span>Device</span><span>Status</span><span>Address</span><span>Detail</span></div>
+      </div>
+    </section>
+
+    <section data-card aria-label="Wi-Fi">
+      <div class="card-head">
+        <h2 class="card-title">Wi-Fi</h2>
+        <span class="status" id="badge-wifi"></span>
+      </div>
+      <div class="devlist" id="list-wifi">
+        <div class="devrow devrow-head"><span>Device</span><span>Status</span><span>Address</span><span>Detail</span></div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <aside data-col="side" aria-label="Other device groups">
+    <section data-card>
+      <div class="card-head">
+        <h2 class="card-title">CCTV cameras</h2>
+        <span class="status" id="badge-cctv"></span>
+      </div>
+      <dl class="kv" id="cctv"></dl>
+    </section>
+
+    <section data-card>
+      <h2 class="card-title">Servers and backups</h2>
+      <dl class="kv" id="servers"></dl>
+    </section>
+
+    <section data-card>
+      <h2 class="card-title">Lab laptops</h2>
+      <dl class="kv" id="laptops"></dl>
+    </section>
+
+    <section data-card>
+      <h2 class="card-title">Remote sites</h2>
+      <dl class="kv" id="sites"></dl>
+    </section>
+
+    <section data-card>
+      <div class="card-head">
+        <h2 class="card-title">VLANs</h2>
+        <a href="/index.html#vouchers">Vouchers</a>
+      </div>
+      <dl class="kv" id="vlans"></dl>
+    </section>
+  </aside>
+
+</div>
+<script src="/static/api.js"></script>
+<script src="/static/network.js"></script>
+</body>
+</html>

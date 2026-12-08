@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent console · Harbor Net</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app has-side">
+
+  <nav data-col="nav" aria-label="Main">
+    <div class="topbar">
+      <div class="brand">Harbor Net</div>
+      <div class="nav-links">
+        <a class="nav-link" href="index.html" aria-current="page">Console</a>
+        <a class="nav-link" href="network.html">Network <span class="status" data-state="down">1 down</span></a>
+        <a class="nav-link" href="approval.html">Approvals <span class="chip chip-accent">1<span class="wide-only"> waiting</span></span></a>
+        <a class="nav-link nav-wide" href="#">Vouchers</a>
+        <a class="nav-link nav-wide" href="#">Activity</a>
+      </div>
+      <span class="meta topbar-meta">Agent online · checked 07:41</span>
+    </div>
+  </nav>
+
+  <main data-col="main">
+    <header class="page-head">
+      <h1 class="page-title">Agent console</h1>
+      <span class="meta">Tuesday 07:42 · last looked Monday 16:05</span>
+    </header>
+
+    <section class="thread" aria-label="Conversation">
+
+      <article class="msg" data-card data-from="operator">
+        <div class="msg-who"><span>You</span><span>07:41</span></div>
+        <p class="msg-body">Is anything down? And what did you do since yesterday afternoon?</p>
+      </article>
+
+      <article class="msg" data-card data-from="agent" data-focal="brief" data-state="down">
+        <div class="msg-who"><span>Agent</span><span>07:41</span><span>Morning check</span></div>
+        <div class="card-head">
+          <p class="focal-count status" data-state="down">1 device down</p>
+          <span class="status" data-state="warn">1 degraded</span>
+        </div>
+        <ul class="plain kv">
+          <li class="status" data-state="down">cam-gate-02</li>
+          <li class="sub">CCTV gate camera, no reply since 05:12 (PoE port sw-f1-a port 14)</li>
+          <li class="status" data-state="warn">sw-f3-core</li>
+          <li class="sub">Uplink to floor 3 at 100 Mb/s instead of 1 Gb/s since 06:50</li>
+        </ul>
+        <div class="actions">
+          <a class="btn" href="network.html">Open network overview</a>
+          <a class="btn" href="#">Show port sw-f1-a 14</a>
+        </div>
+        <p class="msg-body">Everything else is up: both firewalls, 4 switches, 12 access points, the 2 Windows servers and all 3 remote sites. Last night's server backup finished at 02:47 with no errors.</p>
+        <div class="tool">
+          <div class="tool-head"><span>Tool result</span><span>ping_sweep</span><span>07:41:12</span></div>
+          <pre class="code">targets 64   replied 62   no reply 2
+10.40.0.14  cam-gate-02   no reply  (3 of 3 lost)
+10.20.1.31  cam-lab-01    no reply  (off by schedule until 08:00)</pre>
+        </div>
+      </article>
+
+      <article class="msg" data-card data-from="operator">
+        <div class="msg-who"><span>You</span><span>07:43</span></div>
+        <p class="msg-body">Make 6 guest Wi-Fi vouchers for this morning's parent meeting, valid 4 hours.</p>
+      </article>
+
+      <article class="msg" data-card data-from="agent">
+        <div class="msg-who"><span>Agent</span><span>07:43</span></div>
+        <p class="msg-body">Done. 6 vouchers on the Guest VLAN, valid until 11:43, one device each.</p>
+        <div class="tool">
+          <div class="tool-head"><span>Tool result</span><span>unifi.create_vouchers</span><span>07:43:05</span></div>
+          <pre class="code">site      main-campus
+network   VLAN 30 Guest
+count 6   duration 240 min   devices 1 each
+4821-7730  5190-2264  6047-9915
+7302-4486  8855-1023  9134-6678</pre>
+        </div>
+        <div class="actions">
+          <a class="btn" href="#">Print vouchers</a>
+        </div>
+      </article>
+
+    </section>
+
+    <form class="composer" data-card data-pin action="#" onsubmit="return false">
+      <label for="msg">Message the agent</label>
+      <textarea id="msg" placeholder="Changes wait for your approval"></textarea>
+      <div class="actions">
+        <button class="btn btn-primary" type="submit">Send</button>
+      </div>
+    </form>
+  </main>
+
+  <aside data-col="side" aria-label="Since you last looked">
+    <section data-card>
+      <div class="card-head">
+        <h2 class="card-title">Network now</h2>
+        <a href="network.html">Overview</a>
+      </div>
+      <dl class="kv">
+        <dt>Firewalls</dt><dd class="status" data-state="up">2 up</dd>
+        <dt>Switches</dt><dd class="status" data-state="warn">1 degraded</dd>
+        <dt>Access points</dt><dd class="status" data-state="up">12 up</dd>
+        <dt>Servers</dt><dd class="status" data-state="up">2 up</dd>
+        <dt>CCTV</dt><dd class="status" data-state="down">1 down</dd>
+        <dt>Lab laptops</dt><dd class="status" data-state="up">44 up</dd>
+        <dt>Remote sites</dt><dd class="status" data-state="up">3 up</dd>
+      </dl>
+    </section>
+
+    <section data-card>
+      <div class="card-head">
+        <h2 class="card-title">Waiting for you</h2>
+        <span class="chip chip-accent">1</span>
+      </div>
+      <p class="sub">Firewall rule change on fw-main-01: block the robotics lab from the staff VLAN.</p>
+      <div class="actions">
+        <a class="btn" href="approval.html">Review change</a>
+      </div>
+    </section>
+
+    <section data-card>
+      <div class="card-head">
+        <h2 class="card-title">Guest vouchers</h2>
+        <a href="#">Vouchers</a>
+      </div>
+      <p class="sub">6 active on VLAN 30 Guest, valid until 11:43.</p>
+    </section>
+
+    <section data-card data-phone-first>
+      <div class="card-head">
+        <h2 class="card-title">Since Monday 16:05</h2>
+        <a href="#">All activity</a>
+      </div>
+      <ol class="plain">
+        <li class="tl-item"><span class="meta">16:30</span><span>Issued 3 guest vouchers you asked for.</span></li>
+        <li class="tl-item"><span class="meta">19:00</span><span>Checked firmware on 12 access points. All current.</span></li>
+        <li class="tl-item"><span class="meta">02:47</span><span>Confirmed backup of srv-files-01 and srv-dc-01.</span></li>
+        <li class="tl-item"><span class="meta">05:12</span><span>Noticed cam-gate-02 stopped replying. Changed nothing.</span></li>
+        <li class="tl-item"><span class="meta">06:58</span><span>Drafted the firewall change above. Not applied.</span></li>
+        <li class="tl-item"><span class="meta">07:43</span><span>Made 6 guest Wi-Fi vouchers for the parent meeting.</span></li>
+      </ol>
+    </section>
+  </aside>
+
+</div>
+</body>
+</html>

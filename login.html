@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · Harbor Net</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/static/mikrotik.css">
+</head>
+<body>
+<noscript><p class="sub">This page needs JavaScript to sign in.</p></noscript>
+<div class="mt-page">
+  <div class="topbar">
+    <div class="brand">Harbor Net</div>
+    <div class="nav-links">
+      <a class="nav-link" href="/index.html">Console</a>
+      <a class="nav-link" href="/network.html">Network</a>
+      <a class="nav-link" href="/approval.html">Approvals</a>
+      <a class="nav-link" href="/mikrotik" aria-current="page">MikroTik</a>
+    </div>
+  </div>
+  <main class="mt-login">
+    <h1 class="page-title" id="login-title">Sign in</h1>
+    <p class="sub" id="login-sub">Checking your session.</p>
+    <form id="login-form" class="mt-form" style="display:none">
+      <label class="mt-field" for="login-user">Username
+        <input class="mt-input" id="login-user" name="username" autocomplete="username" maxlength="64" required>
+      </label>
+      <label class="mt-field" for="login-pass">Password
+        <input class="mt-input" id="login-pass" name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <label class="mt-field" for="login-pass2" id="login-pass2-wrap" style="display:none">Repeat the password
+        <input class="mt-input" id="login-pass2" name="password2" type="password" autocomplete="new-password">
+      </label>
+      <p class="mt-note" id="login-error" role="alert" style="display:none"></p>
+      <div class="actions">
+        <button class="btn btn-primary" type="submit" id="login-submit">Sign in</button>
+      </div>
+    </form>
+  </main>
+</div>
+<script src="/static/api.js"></script>
+<script src="/static/login.js"></script>
+</body>
+</html>

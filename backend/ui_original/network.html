@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network overview · Harbor Net</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app has-side">
+
+  <nav data-col="nav" aria-label="Main">
+    <div class="topbar">
+      <div class="brand">Harbor Net</div>
+      <div class="nav-links">
+        <a class="nav-link" href="index.html">Console</a>
+        <a class="nav-link" href="network.html" aria-current="page">Network <span class="status" data-state="down">1 down</span></a>
+        <a class="nav-link" href="approval.html">Approvals <span class="chip chip-accent">1<span class="wide-only"> waiting</span></span></a>
+        <a class="nav-link nav-wide" href="#">Vouchers</a>
+        <a class="nav-link nav-wide" href="#">Activity</a>
+      </div>
+      <span class="meta topbar-meta">Agent online · checked 07:41</span>
+    </div>
+  </nav>
+
+  <main data-col="main">
+    <header class="page-head">
+      <h1 class="page-title">Network overview</h1>
+      <span class="meta">Main campus and 3 remote sites · polled 07:41</span>
+    </header>
+
+    <section data-card data-focal="device" data-state="down" aria-label="Device down">
+      <div class="card-head">
+        <p class="focal-count" id="dev-title">cam-gate-02 is down</p>
+        <span class="status" data-state="down">Down since 05:12</span>
+      </div>
+      <div class="split">
+      <dl class="kv">
+        <dt>Group</dt><dd>CCTV cameras, main gate</dd>
+        <dt>Address</dt><dd class="mono">10.40.0.14 · VLAN 40 CCTV</dd>
+        <dt>Connected to</dt><dd>sw-f1-a port 14 (PoE)</dd>
+        <dt>Last reply</dt><dd>05:11:48, then 3 of 3 pings lost</dd>
+        <dt>Agent</dt><dd>Changed nothing. Waiting for you.</dd>
+      </dl>
+      <div class="tool">
+        <div class="tool-head"><span>Tool result</span><span>switch.port_status</span><span>07:41:20</span></div>
+        <pre class="code">sw-f1-a  port 14   link down   PoE 0.0 W   last up 05:11:46
+sw-f1-a  port 13   link up     PoE 4.1 W   cam-gate-01</pre>
+      </div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="index.html">Ask the agent to check port 14</a>
+        <a class="btn btn-risk" href="#confirm-poe">Power-cycle PoE on port 14</a>
+      </div>
+      <div class="confirm" data-card id="confirm-poe" role="alertdialog" aria-labelledby="poe-title">
+        <p class="card-title" id="poe-title">Power-cycle PoE on sw-f1-a port 14 now?</p>
+        <p class="sub">cam-gate-02 loses power and restarts. Nothing else is on port 14. The agent checks for a reply afterwards.</p>
+        <div class="actions">
+          <button class="btn btn-danger" type="button">Power-cycle port 14</button>
+          <a class="btn" href="#dev-title">Cancel</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="phone-only" data-card>
+      <div class="card-head">
+        <h2 class="card-title">Waiting for you</h2>
+        <span class="chip chip-accent">1</span>
+      </div>
+      <p class="sub">Firewall rule change on fw-main-01: block the robotics lab from the staff VLAN.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="approval.html">Review change</a>
+      </div>
+    </section>
+
+    <div class="card-pair">
+    <section data-card aria-label="Firewalls and switches">
+      <div class="card-head">
+        <h2 class="card-title">Firewalls and switches</h2>
+        <span class="status" data-state="warn">1 degraded</span>
+      </div>
+      <div class="devlist">
+        <div class="devrow devrow-head"><span>Device</span><span>Status</span><span>Address</span><span>Detail</span></div>
+        <div class="devrow"><span class="dev-name">fw-main-01</span><span class="status" data-state="up">Up</span><span class="mono">10.20.0.1</span><span class="sub">MikroTik, active, CPU 9%</span></div>
+        <div class="devrow"><span class="dev-name">fw-main-02</span><span class="status" data-state="up">Up</span><span class="mono">10.20.0.2</span><span class="sub">MikroTik, standby, in sync</span></div>
+        <div class="devrow"><span class="dev-name">sw-core-01</span><span class="status" data-state="up">Up</span><span class="mono">10.20.0.10</span><span class="sub">Core, 31 of 48 ports up</span></div>
+        <div class="devrow"><span class="dev-name">sw-f1-a</span><span class="status" data-state="up">Up</span><span class="mono">10.20.0.11</span><span class="sub">Floor 1, port 14 link down</span></div>
+        <div class="devrow"><span class="dev-name">sw-f2-a</span><span class="status" data-state="up">Up</span><span class="mono">10.20.0.12</span><span class="sub">Floor 2, IT lab</span></div>
+        <div class="devrow"><span class="dev-name">sw-f3-core</span><span class="status" data-state="warn">Degraded</span><span class="mono">10.20.0.13</span><span class="sub">Uplink at 100 Mb/s, not 1 Gb/s, since 06:50</span></div>
+      </div>
+    </section>
+
+    <section data-card aria-label="Wi-Fi">
+      <div class="card-head">
+        <h2 class="card-title">Wi-Fi</h2>
+        <span class="status" data-state="up">12 of 12 up</span>
+      </div>
+      <div class="devlist">
+        <div class="devrow devrow-head"><span>Device</span><span>Status</span><span>Address</span><span>Detail</span></div>
+        <div class="devrow"><span class="dev-name">unifi-ctl-01</span><span class="status" data-state="up">Up</span><span class="mono">10.20.0.20</span><span class="sub">Controller, 12 access points adopted</span></div>
+        <div class="devrow"><span class="dev-name">Floor 1, 3 APs</span><span class="status" data-state="up">Up</span><span class="mono">10.20.0.31-33</span><span class="sub">38 clients</span></div>
+        <div class="devrow"><span class="dev-name">Floor 2, 3 APs</span><span class="status" data-state="up">Up</span><span class="mono">10.20.0.34-36</span><span class="sub">71 clients, IT lab busy</span></div>
+        <div class="devrow"><span class="dev-name">Floor 3, 3 APs</span><span class="status" data-state="up">Up</span><span class="mono">10.20.0.37-39</span><span class="sub">44 clients</span></div>
+        <div class="devrow"><span class="dev-name">Floor 4, 3 APs</span><span class="status" data-state="up">Up</span><span class="mono">10.20.0.40-42</span><span class="sub">26 clients, robotics lab</span></div>
+        <div class="devrow"><span class="dev-name">Harbor-Guest SSID</span><span class="status" data-state="up">Up</span><span class="mono">VLAN 30</span><span class="sub">Guest network, 6 vouchers active</span></div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <aside data-col="side" aria-label="Other device groups">
+    <section data-card>
+      <div class="card-head">
+        <h2 class="card-title">CCTV cameras</h2>
+        <span class="status" data-state="down">1 down</span>
+      </div>
+      <dl class="kv">
+        <dt>Cameras</dt><dd>14 of 15 recording</dd>
+        <dt>cam-gate-02</dt><dd class="status" data-state="down">Down</dd>
+        <dt>Recorder</dt><dd class="status" data-state="up">nvr-01 up</dd>
+      </dl>
+    </section>
+
+
+    <section data-card>
+      <h2 class="card-title">Servers and backups</h2>
+      <dl class="kv">
+        <dt>srv-dc-01</dt><dd class="status" data-state="up">Up</dd>
+        <dt>srv-files-01</dt><dd class="status" data-state="up">Up</dd>
+        <dt>Last backup</dt><dd class="status" data-state="up">02:47, no errors</dd>
+      </dl>
+    </section>
+
+    <section data-card>
+      <h2 class="card-title">Lab laptops</h2>
+      <dl class="kv">
+        <dt>IT lab</dt><dd class="status" data-state="up">32 of 32 up</dd>
+        <dt>Robotics lab</dt><dd class="status" data-state="up">12 of 12 up</dd>
+      </dl>
+    </section>
+
+    <section data-card>
+      <h2 class="card-title">Remote sites</h2>
+      <dl class="kv">
+        <dt>North annex</dt><dd class="status" data-state="up">VPN up</dd>
+        <dt>Sports hall</dt><dd class="status" data-state="up">VPN up</dd>
+        <dt>Kindergarten</dt><dd class="status" data-state="up">VPN up</dd>
+      </dl>
+    </section>
+
+    <section data-card>
+      <div class="card-head">
+        <h2 class="card-title">VLANs</h2>
+        <a href="#">Vouchers</a>
+      </div>
+      <dl class="kv">
+        <dt>VLAN 10 Staff</dt><dd>212 clients</dd>
+        <dt>VLAN 20 Students</dt><dd>164 clients</dd>
+        <dt>VLAN 30 Guest</dt><dd>6 vouchers active</dd>
+      </dl>
+    </section>
+  </aside>
+
+</div>
+</body>
+</html>
